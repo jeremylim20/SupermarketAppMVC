@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping - Supermarket App</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <%- include('navbar'); %>
+    <div class="container">
+        <% if (messages && messages.length) { %>
+            <div class="alert alert-success">
+                <% messages.forEach(m => { %><p><%= m %></p><% }) %>
+            </div>
+        <% } %>
+        <% if (errors && errors.length) { %>
+            <div class="alert alert-error">
+                <% errors.forEach(e => { %><p><%= e %></p><% }) %>
+            </div>
+        <% } %>
+
+        <h1>Products</h1>
+        <div class="products-grid">
+            <% results.forEach(product => { %>
+                <div class="product-card">
+                    <img src="/images/<%= product.image %>" alt="<%= product.productName %>">
+                    <h3><%= product.productName %></h3>
+                    <p class="price">$<%= parseFloat(product.price).toFixed(2) %></p>
+                    <p class="stock">Stock: <%= product.quantity %></p>
+
+                    <% if (product.quantity > 0) { %>
+                        <form action="/add-to-cart" method="POST">
+                            <input type="hidden" name="productId" value="<%= product.id %>">
+                            <input type="number" name="quantity" min="1" max="<%= product.quantity %>" value="1" required>
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        </form>
+                    <% } else { %>
+                        <p class="out-of-stock">Out of Stock</p>
+                    <% } %>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>

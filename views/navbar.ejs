@@ -1,0 +1,20 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">Supermarket App</a>
+        <ul class="nav-menu">
+            <% if (typeof user !== 'undefined' && user) { %>
+                <li><a href="/shopping">Shopping</a></li>
+                <li><a href="/cart">Cart (<%= typeof cartCount !== 'undefined' ? cartCount : (req && req.session && req.session.cart ? req.session.cart.reduce((s,i)=>s+(i.quantity||0),0) : 0) %>)</a></li>
+                <% if (user.role === 'admin') { %>
+                    <li><a href="/inventory">Inventory</a></li>
+                    <li><a href="/addProduct">Add Product</a></li>
+                <% } %>
+                <li><span class="nav-welcome">Welcome, <%= user.username %></span></li>
+                <li><a href="/logout">Logout</a></li>
+            <% } else { %>
+                <li><a href="/register">Register</a></li>
+                <li><a href="/login">Login</a></li>
+            <% } %>
+        </ul>
+    </div>
+</nav>
